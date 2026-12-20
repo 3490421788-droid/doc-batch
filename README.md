@@ -44,3 +44,7 @@
 $env:PYTHONPATH = "backend"
 .\.venv\Scripts\python.exe -m pytest backend\tests -o cache_dir=..\.cache\pytest -v
 ```
+
+## 许可协议
+
+本项目原创代码采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（`LicenseRef-MITNC-1.0`）许可协议：向除 Anthropic, PBC 及其关联方外的所有人提供类 MIT 宽松授权。第三方依赖、模型与外部素材遵循各自原有许可协议。
