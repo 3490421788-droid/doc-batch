@@ -1,11 +1,17 @@
 ﻿$ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$CacheDir = Join-Path (Split-Path -Parent $Root) ".cache\tmp"
-New-Item -ItemType Directory -Force -Path $CacheDir | Out-Null
+$PythonExe = Join-Path $Root ".venv\Scripts\python.exe"
+if (-not (Test-Path $PythonExe)) {
+    Write-Error "未找到 .venv 虚拟环境，请先执行：python -m venv .venv ; .\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt"
+    exit 1
+}
 
-$env:TMP = $CacheDir
-$env:TEMP = $CacheDir
+$TmpDir = Join-Path $Root "backend\data\tmp"
+New-Item -ItemType Directory -Force -Path $TmpDir | Out-Null
+
+$env:TMP = $TmpDir
+$env:TEMP = $TmpDir
 $env:PYTHONPATH = Join-Path $Root "backend"
 
-Write-Host "Starting 名书 · DocBatch (Skill Pay 主赛道) at http://127.0.0.1:8010 ..."
-& (Join-Path $Root ".venv\Scripts\python.exe") -m uvicorn app.main:app --host 127.0.0.1 --port 8010
+Write-Host "Starting 名书 · DocBatch at http://127.0.0.1:8010 ..."
+& $PythonExe -m uvicorn app.main:app --host 127.0.0.1 --port 8010
